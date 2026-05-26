@@ -1,0 +1,322 @@
+Writing
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رسالة عيد ميلاد</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+}
+
+/* الصفحات */
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+    color:white;
+    position:absolute;
+}
+
+.active{
+    display:flex;
+    animation:fade .8s;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:scale(.95);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{
+    font-size:52px;
+    margin-bottom:22px;
+}
+
+p{
+    font-size:22px;
+    line-height:2.2;
+    max-width:760px;
+}
+
+button{
+    position:absolute;
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:black;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.small{
+    margin-top:20px;
+    font-size:16px;
+    color:#f3f3f3;
+}
+
+/* الخلفيات */
+#page1{background:linear-gradient(135deg,#ff6b6b,#ff8e53);}
+#page2{background:linear-gradient(135deg,#6a11cb,#2575fc);}
+#page3{background:linear-gradient(135deg,#11998e,#38ef7d);}
+#page4{background:linear-gradient(135deg,#fc466b,#3f5efb);}
+#page5{background:linear-gradient(135deg,#f7971e,#ffd200);}
+#page6{background:linear-gradient(135deg,#c471f5,#fa71cd);}
+#page7{background:linear-gradient(135deg,#00c6ff,#0072ff);}
+#page8{background:linear-gradient(135deg,#ff758c,#ff7eb3);}
+#page9{background:linear-gradient(135deg,#141e30,#243b55);}
+#galleryPage{background:linear-gradient(135deg,#000,#333);}
+
+/* أزرار التنقل */
+.btn1{bottom:70px;right:70px;}
+.btn2{top:80px;left:60px;}
+.btn3{bottom:90px;left:90px;}
+.btn4{top:120px;right:70px;}
+.btn5{bottom:70px;right:120px;}
+.btn6{top:100px;left:100px;}
+.btn7{bottom:90px;left:130px;}
+.btn8{top:120px;right:120px;}
+
+.albumBtn{
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#fff;
+    color:#000;
+}
+.albumBtn:hover{
+    transform:translateX(-50%) scale(1.08);
+}
+
+/* الألبوم */
+.slider{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+    position:relative;
+}
+
+.slides{
+    position:relative;
+    width:320px;
+    height:500px;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:30px;
+    opacity:0;
+    transform:translateX(120px) scale(.9);
+    transition:.6s;
+    box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+.activeSlide{
+    opacity:1;
+    transform:translateX(0) scale(1);
+}
+
+/* زرار السلايدر */
+.slideBtn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    font-size:30px;
+    font-weight:bold;
+    background:white;
+    color:black;
+    border:none;
+    cursor:pointer;
+    z-index:999;
+}
+
+/* شمال */
+.prevBtn{
+    right: calc(70% + 230px);
+}
+
+/* يمين */
+.nextBtn{
+    left: calc(50% + 230px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الصفحات -->
+<div class="page active" id="page1">
+<h1>استنى</h1>
+<p>مين قالك تفتح الرسالة بسرعة كده</p>
+<button class="btn1" onclick="nextPage(2)">طب ماشي</button>
+</div>
+
+<div class="page" id="page2">
+<h1>بص بقا</h1>
+<p>
+          خد نفس كده  
+        لأن اللي جاي معمول مخصوص ليك  
+         ف ركز كده
+       </p>
+<button class="btn2" onclick="nextPage(3)">كمّل</button>
+</div>
+
+<div class="page" id="page3">
+<h1>سؤال مهم</h1>
+<p>    جاهز تشوف كمية التقدير اللي مبيتقالش؟</p>
+<button class="btn3" onclick="nextPage(4)">جاهز</button>
+</div>
+
+<div class="page" id="page4">
+<h1>تمام</h1>
+<p> بس ممنوع تزهق  
+        لأن لسه في كلام أهم</p>
+<button class="btn4" onclick="nextPage(5)">يلا</button>
+</div>
+
+<div class="page" id="page5">
+<h1>بصراحة</h1>
+<p >  وجودك فرق  
+        حتى في الحاجات اللي مبتبانش  
+        ودي حاجة كبيرة جدًا</p>
+<button class="btn5" onclick="nextPage(6)">اللي بعده</button>
+</div>
+
+<div class="page" id="page6">
+<h1>وحاجة كمان</h1>
+<p>هتفضل مهم  مهما كبرت  
+        هتفضل أخويا اللي بفتخر بيه</p>
+<button class="btn6" onclick="nextPage(7)">كمّل</button>
+</div>
+
+<div class="page" id="page7">
+<h1>أيوه لسه</h1>
+<p>لسه شوية ❤️</p>
+<button class="btn7" onclick="nextPage(8)">آخر حاجة؟</button>
+</div>
+
+<div class="page" id="page8">
+<h1>آخر حاجة فعلًا</h1>
+<p>أنت غالي جدًا</p>
+<button class="btn8" onclick="nextPage(9)">افتح الأخيرة</button>
+</div>
+
+<div class="page" id="page9">
+<h1>Happy Birthday 🎂</h1>
+<p>
+        وربنا يفرح قلبك  
+        وتحقق كل اللي نفسك فيه  
+        وتفضل ناجح ومبسوط دايمًا</p>
+كل سنه وانت طيب   ❤️❤️❤️❤️❤️❤️❤️
+<div class="small">من أختك اللي رخمت عليك 😂</div>
+
+<button class="albumBtn" onclick="nextPage('galleryPage')">
+افتح الألبوم 📸
+</button>
+</div>
+
+<!-- الألبوم -->
+<div class="page" id="galleryPage">
+
+<h1>ألبوم  ❤️</h1>
+
+<div class="slider">
+
+<button class="slideBtn prevBtn" onclick="prevSlide()">❮</button>
+
+<div class="slides">
+
+<img src="images/photo_1_2026-05-26_12-49-49.jpg" class="slide activeSlide">
+<img src="images/photo_2_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_3_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_4_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_5_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_6_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_7_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_8_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_9_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_10_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_11_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_12_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_13_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_14_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_15_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_16_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_17_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_18_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_21_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_22_2026-05-26_12-49-49.jpg" class="slide">
+<img src="images/photo_19_2026-05-26_12-49-49.jpg" class="slide">
+
+
+</div>
+
+<button class="slideBtn nextBtn" onclick="nextSlide()">❯</button>
+
+</div>
+</div>
+
+<script>
+
+function nextPage(page){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(typeof page === "number" ? "page"+page : page).classList.add("active");
+}
+
+/* slider */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(i){
+    slides.forEach(s=>s.classList.remove("activeSlide"));
+    slides[i].classList.add("activeSlide");
+}
+
+function nextSlide(){
+    currentSlide = (currentSlide+1) % slides.length;
+    showSlide(currentSlide);
+}
+
+function prevSlide(){
+    currentSlide = (currentSlide-1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+}
+
+</script>
+
+</body>
+</html>
